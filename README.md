@@ -18,30 +18,40 @@ com login por JWT e permissões por perfil (ADMIN e ENGENHEIRO).
 
 ## Como rodar
 
-Pré-requisito: a PitWall API rodando localmente (por padrão em `http://localhost:3000`, com o Postgres do Docker).
+| Serviço | Porta | Endereço |
+| --- | --- | --- |
+| PitWall API (Java / Spring Boot) | 8080 | <http://localhost:8080> (Swagger em `/docs`) |
+| Front-end (este projeto) | 3001 | <http://localhost:3001> |
+
+Pré-requisito: a [PitWall API](https://github.com/m4nuk-png/PitWall) rodando na porta 8080, com o Postgres do Docker.
 
 ```bash
 npm install
-cp .env.example .env.local   # ajuste NEXT_PUBLIC_API_URL se a API não estiver na porta 3000
-npm run dev -- -p 3001       # a porta 3000 já é usada pela API
+cp .env.example .env.local   # já vem com NEXT_PUBLIC_API_URL=http://localhost:8080
+npm run dev                  # sobe o front em http://localhost:3001
 ```
 
 Abra <http://localhost:3001>. Entre com o usuário ADMIN definido no `.env` da API
 (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) ou crie uma conta de engenheiro pela tela de cadastro.
+A tela de login mostra, no rodapé, qual URL de API o front está usando.
 
-Para gerar a versão de produção: `npm run build && npm start -- -p 3001`.
+> **Mudou o `.env.local`?** Pare o `npm run dev` (Ctrl+C) e rode de novo. O Next.js só lê
+> as variáveis `NEXT_PUBLIC_*` ao iniciar e as embute no código enviado ao navegador.
+
+Para a versão de produção: `npm run build && npm start` (também na porta 3001).
 
 ### Variáveis de ambiente
 
 | Variável | Padrão | Descrição |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | `http://localhost:3000` | URL base da PitWall API |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8080` | URL base da PitWall API |
 
 ### CORS
 
-A API já habilita CORS para qualquer origem (`app.use(cors())` em `src/app.js`),
-então o front em outra porta funciona sem ajuste. O token vai no cabeçalho
-`Authorization: Bearer`, sem cookies, por isso não é preciso `credentials`.
+A API Java já libera `http://localhost` e `http://127.0.0.1` em qualquer porta
+(`SecurityConfig.corsConfigurationSource`), então o front na 3001 funciona sem ajuste.
+Para um front publicado em outro domínio, informe a URL em `CORS_ORIGINS` no `.env` da API.
+O token vai no cabeçalho `Authorization: Bearer`, sem cookies.
 
 ## Telas
 
