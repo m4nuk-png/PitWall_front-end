@@ -1,9 +1,9 @@
 // Cliente HTTP da PitWall API.
-// A URL base vem de NEXT_PUBLIC_API_URL (padrão: http://localhost:3000).
+// A URL base vem de NEXT_PUBLIC_API_URL (padrão: http://localhost:8080).
 // O token JWT fica no localStorage e vai no cabeçalho Authorization: Bearer <token>.
 import type { ErroApi, Pagina } from "./types";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000").replace(
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080").replace(
   /\/+$/,
   "",
 );
@@ -75,7 +75,7 @@ export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
     if ((e as Error).name === "AbortError") throw e;
     throw new ApiError(
       0,
-      `Não foi possível conectar à API em ${API_URL}. Confira se ela está rodando (npm run dev no back-end).`,
+      `Não foi possível conectar à API em ${API_URL}. Confira se ela está rodando (API Java: ./mvnw spring-boot:run, porta 8080).`,
     );
   }
 
