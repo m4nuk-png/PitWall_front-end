@@ -13,10 +13,13 @@ import { Kpi } from "@/components/pitwall/kpi";
 import { StatusCorridaBadge } from "@/components/pitwall/status-corrida";
 import { Erro } from "@/components/pitwall/estados";
 import { GraficoGap } from "@/components/graficos/grafico-gap";
-import { useAnalise, useCircuitos, useCorridas, useTotal } from "@/hooks/use-dados";
+import { useQueries } from "@tanstack/react-query";
+
+import { chaves, useCircuitos, useCorridas, useTotal } from "@/hooks/use-dados";
+import { api } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
 import { formatarData, formatarGap, formatarTempo } from "@/lib/format";
-import type { Corrida } from "@/lib/types";
+import type { Analise, Corrida } from "@/lib/types";
 
 export function Painel() {
   const { usuario } = useAuth();
@@ -28,9 +31,20 @@ export function Painel() {
   const lista = corridas.data ?? [];
   const aoVivo = lista.find((c) => c.status === "EM_ANDAMENTO");
   const finalizadas = lista.filter((c) => c.status === "FINALIZADA");
-  const ultima = finalizadas.at(-1);
   const proxima = lista.find((c) => c.status === "AGENDADA");
-  const analise = useAnalise(ultima?.id);
+  // Última corrida finalizada que tem telemetria registrada.
+  const analises = useQueries({
+    queries: finalizadas.map((c) => ({
+      queryKey: chaves.analise(c.id),
+      queryFn: ({ signal }: { signal: AbortSignal }) => api<Analise>(`/api/corridas/${c.id}/analise`, { signal }),
+    })),
+  });
+  const indiceUltima = analises.findLastIndex((q) => q.data && q.data.pilotos.length > 0);
+  const ultima = indiceUltima >= 0 ? finalizadas[indiceUltima] : undefined;
+  const analise = {
+    isPending: corridas.isPending || analises.some((q) => q.isPending),
+    data: indiceUltima >= 0 ? analises[indiceUltima].data : undefined,
+  };
   const nomeCircuito = (id: number) => circuitos.data?.find((c) => c.id === id);
 
   return (
