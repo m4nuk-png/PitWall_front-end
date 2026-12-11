@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PitWall · Front-end
 
-## Getting Started
+Painel web de engenharia de performance de F1 que consome a [PitWall API](https://github.com/m4nuk-png/PitWall).
+Mostra telemetria volta a volta, estratégia e estoque de pneus, volta ideal, consistência e degradação,
+com login por JWT e permissões por perfil (ADMIN e ENGENHEIRO).
 
-First, run the development server:
+## Stack
+
+| Camada | Biblioteca |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript |
+| Estilo | [Tailwind CSS 4](https://tailwindcss.com) com tema escuro próprio |
+| Componentes | padrão [shadcn/ui](https://ui.shadcn.com) sobre [Radix UI](https://www.radix-ui.com) |
+| Gráficos | [Recharts](https://recharts.org) |
+| Animações | [Motion](https://motion.dev) (antigo framer-motion) |
+| Dados | [TanStack Query](https://tanstack.com/query) |
+| Ícones e avisos | [lucide-react](https://lucide.dev) e [Sonner](https://sonner.emilkowal.ski) |
+
+## Como rodar
+
+Pré-requisito: a PitWall API rodando localmente (por padrão em `http://localhost:3000`, com o Postgres do Docker).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # ajuste NEXT_PUBLIC_API_URL se a API não estiver na porta 3000
+npm run dev -- -p 3001       # a porta 3000 já é usada pela API
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra <http://localhost:3001>. Entre com o usuário ADMIN definido no `.env` da API
+(`ADMIN_EMAIL` / `ADMIN_PASSWORD`) ou crie uma conta de engenheiro pela tela de cadastro.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para gerar a versão de produção: `npm run build && npm start -- -p 3001`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Variáveis de ambiente
 
-## Learn More
+| Variável | Padrão | Descrição |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:3000` | URL base da PitWall API |
 
-To learn more about Next.js, take a look at the following resources:
+### CORS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A API já habilita CORS para qualquer origem (`app.use(cors())` em `src/app.js`),
+então o front em outra porta funciona sem ajuste. O token vai no cabeçalho
+`Authorization: Bearer`, sem cookies, por isso não é preciso `credentials`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Telas
 
-## Deploy on Vercel
+| Rota | O que mostra |
+| --- | --- |
+| `/login` e `/cadastro` | acesso com JWT; o cadastro público cria sempre um ENGENHEIRO |
+| `/painel` | KPIs da temporada, corrida ao vivo, calendário e gap da última corrida com telemetria |
+| `/corridas` | calendário com filtros por status e circuito |
+| `/corridas/[id]` | **Análise** (volta mais rápida, volta ideal, setores, ritmo x consistência, degradação), **Telemetria** (gráfico e tabela volta a volta, registro de voltas), **Estratégia e pneus** (stints, estoque, pit stop) e **Grid** (largada, resultado, inscrição) |
+| `/pilotos`, `/equipes`, `/circuitos` | cadastros com busca, filtros, ordenação e paginação no servidor |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Permissões
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Ação | ADMIN | ENGENHEIRO |
+| --- | :---: | :---: |
+| Consultar tudo | ✓ | ✓ |
+| Registrar voltas e pit stops (corrida em andamento) | ✓ | ✓ |
+| Criar, editar e excluir cadastros | ✓ | |
+| Inscrever pilotos no grid | ✓ | |
+
+O front esconde as ações que o perfil não pode fazer, e a API continua validando tudo (403).
+
+## Estrutura
+
+```
+src/
+├── app/
+│   ├── (auth)/           login e cadastro
+│   └── (painel)/         área logada: painel, corridas, cadastros
+├── components/
+│   ├── ui/               componentes base (shadcn/ui)
+│   ├── crud/             tabela paginada e formulários genéricos
+│   ├── graficos/         gráficos Recharts e estratégia de pneus
+│   ├── layout/           sidebar, topbar e proteção de rota
+│   └── pitwall/          KPIs, pneu, status e estados vazios
+├── hooks/use-dados.ts    consultas TanStack Query
+├── lib/                  cliente da API, tipos e formatação de tempos
+└── providers/            sessão (JWT), React Query, toasts
+```
