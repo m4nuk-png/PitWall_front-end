@@ -13,6 +13,7 @@ import { Kpi } from "@/components/pitwall/kpi";
 import { StatusCorridaBadge } from "@/components/pitwall/status-corrida";
 import { Erro } from "@/components/pitwall/estados";
 import { GraficoGap } from "@/components/graficos/grafico-gap";
+import { DesempenhoEquipes } from "@/components/construtoras/desempenho-equipes";
 import { useQueries } from "@tanstack/react-query";
 
 import { chaves, useCircuitos, useCorridas, useTotal } from "@/hooks/use-dados";
@@ -69,6 +70,8 @@ export function Painel() {
             <Kpi indice={3} rotulo="Circuitos" icone={MapPinned} destaque="purple" carregando={circuitos.isPending}
               valor={circuitos.data?.length} detalhe="no calendário" />
           </div>
+
+          <DesempenhoEquipes />
 
           <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
             <Card>
