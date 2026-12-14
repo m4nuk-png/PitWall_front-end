@@ -1,9 +1,13 @@
 # PitWall · Front-end
 
-Interface web do **PitWall**, um sistema de engenharia de performance de F1. O front-end consome a
-[PitWall API](https://github.com/m4nuk-png/PitWall) (Java / Spring Boot) e mostra telemetria volta a volta,
-estratégia e estoque de pneus, volta ideal, consistência e degradação. O acesso usa login com JWT e
-permissões por perfil (ADMIN e ENGENHEIRO).
+Interface web do **PitWall**, uma plataforma para **construtoras de F1 acompanharem o desempenho dos
+seus pilotos**. Cada equipe (no cenário atual: Mercedes, Haas e Audi, com dois pilotos cada) vê como
+cada piloto rendeu em cada corrida: melhor volta, volta ideal, ritmo, consistência, desgaste de pneu e
+o duelo com o companheiro de equipe.
+
+O front-end consome a [PitWall API](https://github.com/m4nuk-png/PitWall) (Java / Spring Boot). Nenhum
+dado fica fixo no front: equipes, pilotos, corridas e análises vêm todos da API. O acesso usa login com
+JWT e permissões por perfil (ADMIN e ENGENHEIRO).
 
 ![Painel](docs/telas/02-painel.png)
 
@@ -40,7 +44,7 @@ mesmas regras funcionando em uma interface de verdade:
 | CRUD com paginação, filtros e ordenação | telas de [cadastros](#64-cadastros-pilotos-equipes-circuitos) e de [corridas](#62-corridas) |
 | Regras de negócio e validação (400, 404, 409) | erros da API exibidos nos formulários e nos avisos |
 | Operação transacional (pit stop e inscrição no grid) | aba [Estratégia e pneus](#633-estratégia-e-pneus) e aba [Grid](#634-grid) |
-| Consulta analítica (volta ideal, ritmo, degradação) | aba [Análise](#631-análise) e [painel](#61-login-e-cadastro) |
+| Consulta analítica (volta ideal, ritmo, degradação) | aba [Análise](#631-análise), [desempenho do piloto](#65-desempenho-do-piloto) e painel |
 
 O front-end roda **apenas localmente**, na porta **3001**, ao lado da API na porta **8080**.
 
@@ -153,8 +157,9 @@ da API (e-mail inválido, senha curta, e-mail já cadastrado).
 ![Login](docs/telas/01-login.png)
 
 O **painel** (imagem no topo) é a primeira tela após o login. Ele mostra o total de corridas, pilotos,
-equipes e circuitos, a corrida em andamento, o calendário e o gap de cada piloto para a volta mais
-rápida da última corrida com telemetria.
+equipes e circuitos e o **desempenho das equipes**: um cartão por construtora com os dois pilotos dela
+na corrida mais recente (posição, melhor volta, ritmo e gap para a volta mais rápida). Abaixo ficam o
+gap de todos os pilotos na última corrida e o calendário.
 
 ### 6.2 Corridas
 
@@ -209,6 +214,19 @@ exclusão. Excluir um registro em uso (por exemplo, uma equipe com pilotos) most
 
 ![Pilotos](docs/telas/08-pilotos.png)
 
+### 6.5 Desempenho do piloto
+
+Abre ao clicar em um piloto (no painel ou na lista de pilotos). Junta as análises de todas as corridas
+disputadas e mostra:
+
+- **KPIs:** corridas disputadas, melhor resultado, melhor volta e tempo médio perdido para a volta ideal.
+- **Desempenho por corrida:** largada e resultado, posição pela melhor volta, gap para a P1, volta ideal,
+  tempo perdido, ritmo médio, consistência e degradação de cada composto.
+- **Duelo com o companheiro de equipe:** placar (ritmo médio, melhor volta, quem terminou na frente) e
+  gráfico com a diferença para o companheiro em cada corrida (verde = mais rápido).
+
+![Desempenho do piloto](docs/telas/10-piloto.png)
+
 ## 7. Estrutura de pastas
 
 ```
@@ -218,7 +236,8 @@ src/
 │   └── (painel)/            área logada
 │       ├── painel/          visão geral
 │       ├── corridas/        calendário e página da corrida ([id] com as 4 abas)
-│       ├── pilotos/  equipes/  circuitos/
+│       ├── pilotos/         lista e desempenho do piloto ([id])
+│       ├── equipes/  circuitos/
 │       └── layout.tsx       proteção de rota
 ├── components/
 │   ├── ui/                  componentes base (shadcn/ui)
@@ -226,6 +245,7 @@ src/
 │   ├── graficos/            gráficos Recharts e estratégia de pneus
 │   ├── layout/              sidebar, topbar e PainelShell
 │   ├── pitwall/             KPIs, pneu, status e estados vazios
+│   ├── construtoras/        desempenho das equipes no painel
 │   ├── brand/               logo e traçado animado
 │   └── auth/                campos e redirecionamento do login
 ├── hooks/use-dados.ts       consultas à API (TanStack Query)
