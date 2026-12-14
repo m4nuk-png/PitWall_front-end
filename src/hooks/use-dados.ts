@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 
 import { api, buscarTodas } from "@/lib/api";
 import type {
@@ -87,3 +87,38 @@ export const useAnalise = (id: number | undefined) =>
     queryFn: ({ signal }) => api<Analise>(`/api/corridas/${id}/analise`, { signal }),
     enabled: Boolean(id),
   });
+
+export const usePiloto = (id: number) =>
+  useQuery({ queryKey: ["pilotos", id], queryFn: ({ signal }) => api<Piloto>(`/api/pilotos/${id}`, { signal }) });
+
+/**
+ * Participações e análises de todas as corridas que já começaram.
+ * Base das telas de desempenho por piloto e por equipe.
+ */
+export function useTemporada() {
+  const corridas = useCorridas();
+  const disputadas = (corridas.data ?? []).filter((c) => c.status !== "AGENDADA");
+  const participacoes = useQueries({
+    queries: disputadas.map((c) => ({
+      queryKey: chaves.participacoes(c.id),
+      queryFn: ({ signal }: { signal: AbortSignal }) =>
+        api<Participacao[]>(`/api/corridas/${c.id}/participacoes`, { signal }),
+    })),
+  });
+  const analises = useQueries({
+    queries: disputadas.map((c) => ({
+      queryKey: chaves.analise(c.id),
+      queryFn: ({ signal }: { signal: AbortSignal }) => api<Analise>(`/api/corridas/${c.id}/analise`, { signal }),
+    })),
+  });
+  const consultas = [corridas, ...participacoes, ...analises];
+  return {
+    carregando: consultas.some((q) => q.isPending),
+    erro: consultas.find((q) => q.isError)?.error ?? null,
+    corridas: disputadas.map((corrida, i) => ({
+      corrida,
+      participacoes: participacoes[i]?.data ?? [],
+      analise: analises[i]?.data,
+    })),
+  };
+}
