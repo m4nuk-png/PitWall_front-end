@@ -28,6 +28,7 @@ export function Pilotos() {
       singular: "Piloto",
       plural: "Pilotos",
       ordenacaoPadrao: "numero",
+      detalhe: (p) => `/pilotos/${p.id}`,
       filtros: [
         { param: "nome", rotulo: "Buscar piloto", tipo: "busca" },
         { param: "equipeId", rotulo: "Equipe", tipo: "select", opcoes: opcoesEquipes },
