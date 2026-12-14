@@ -12,12 +12,12 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <div className="space-y-4">
           <h2 className="max-w-md text-4xl leading-tight font-black tracking-tight">
             Cada milésimo conta.{" "}
-            <span className="text-primary">Leia a corrida pelo muro dos boxes.</span>
+            <span className="text-primary">Acompanhe o desempenho dos seus pilotos corrida a corrida.</span>
           </h2>
           <div className="flex gap-8 text-sm text-muted-foreground">
-            <Dado valor="Volta ideal" rotulo="soma dos melhores setores" />
-            <Dado valor="Degradação" rotulo="ms perdidos por volta de pneu" />
-            <Dado valor="Pit stop" rotulo="estoque de pneus em tempo real" />
+            <Dado valor="Por piloto" rotulo="performance em cada corrida" />
+            <Dado valor="Companheiros" rotulo="duelo dentro da equipe" />
+            <Dado valor="Volta ideal" rotulo="tempo ainda na mesa" />
           </div>
         </div>
         <div className="kerb absolute inset-x-0 bottom-0 h-1.5 opacity-80" />

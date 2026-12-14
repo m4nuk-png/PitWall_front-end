@@ -30,7 +30,7 @@ export function Topbar() {
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b bg-background/70 px-4 backdrop-blur-md sm:px-6">
       <Logo className="lg:hidden" compacto />
       <div className="hidden text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase lg:block">
-        Muro dos boxes · Temporada {new Date().getFullYear()}
+        Central de performance da equipe · Temporada {new Date().getFullYear()}
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

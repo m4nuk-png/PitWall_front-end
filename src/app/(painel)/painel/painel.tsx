@@ -50,9 +50,9 @@ export function Painel() {
   return (
     <>
       <Cabecalho
-        sobretitulo="Visão geral"
+        sobretitulo="Visão da construtora"
         titulo={<>Bom te ver, {usuario?.nome.split(" ")[0]}.</>}
-        descricao="Resumo da temporada, a corrida em andamento e a leitura de performance da última prova."
+        descricao="Como as equipes e os pilotos estão rendendo: resumo da temporada, desempenho por equipe e a leitura de performance da última corrida."
       />
 
       {corridas.isError ? (
@@ -180,7 +180,7 @@ function CartaoAoVivo({ corrida, circuito }: { corrida: Corrida; circuito?: stri
       </p>
       <Button asChild className="mt-4 w-full">
         <Link href={`/corridas/${corrida.id}`}>
-          Entrar no muro dos boxes <ArrowRight />
+          Acompanhar ao vivo <ArrowRight />
         </Link>
       </Button>
     </motion.div>

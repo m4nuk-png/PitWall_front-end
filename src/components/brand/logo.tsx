@@ -19,7 +19,7 @@ export function Logo({ className, compacto = false }: { className?: string; comp
             PIT<span className="text-primary">WALL</span>
           </div>
           <div className="mt-0.5 text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-            Performance Engineering
+            Team Performance
           </div>
         </div>
       )}

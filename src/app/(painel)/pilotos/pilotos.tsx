@@ -79,7 +79,7 @@ export function Pilotos() {
 
   return (
     <>
-      <Cabecalho sobretitulo="Cadastros" titulo="Pilotos" descricao="Grid da temporada com número, sigla e equipe." />
+      <Cabecalho sobretitulo="Construtoras" titulo="Pilotos" descricao="Pilotos de cada equipe. Abra um piloto para ver o desempenho dele em cada corrida." />
       <TabelaCrud config={config} />
     </>
   );

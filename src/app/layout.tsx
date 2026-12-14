@@ -22,11 +22,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "PitWall · Engenharia de Performance",
+    default: "PitWall · Performance de pilotos para construtoras",
     template: "%s · PitWall",
   },
   description:
-    "Painel de engenharia de F1: telemetria por volta, estratégia de pneus, volta ideal e análise de ritmo.",
+    "Plataforma para construtoras de F1 acompanharem o desempenho dos seus pilotos em cada corrida: volta ideal, ritmo, consistência, pneus e comparação entre companheiros de equipe.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

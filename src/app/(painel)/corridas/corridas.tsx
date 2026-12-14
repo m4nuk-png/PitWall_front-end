@@ -78,7 +78,7 @@ export function Corridas() {
       <Cabecalho
         sobretitulo="Temporada"
         titulo="Corridas"
-        descricao="Calendário com status de cada prova. Abra uma corrida para ver telemetria, estratégia e análise."
+        descricao="Corridas da temporada. Abra uma corrida para ver a análise de performance de cada piloto, a telemetria e a estratégia de pneus."
       />
       <TabelaCrud config={config} />
     </>

@@ -49,7 +49,7 @@ const config: ConfigCrud<Equipe> = {
 export function Equipes() {
   return (
     <>
-      <Cabecalho sobretitulo="Cadastros" titulo="Equipes" descricao="Construtores inscritos na temporada." />
+      <Cabecalho sobretitulo="Construtoras" titulo="Equipes" descricao="Construtoras acompanhadas na plataforma e os dados de cada equipe." />
       <TabelaCrud config={config} />
     </>
   );

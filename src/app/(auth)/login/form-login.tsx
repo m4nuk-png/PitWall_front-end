@@ -26,7 +26,7 @@ export function FormLogin() {
     setErro(null);
     try {
       const usuario = await entrar(String(dados.get("email")), String(dados.get("senha")));
-      toast.success(`Bem-vindo ao muro, ${usuario.nome.split(" ")[0]}!`);
+      toast.success(`Bem-vindo à central da equipe, ${usuario.nome.split(" ")[0]}!`);
       router.replace("/painel");
     } catch (err) {
       setErro((err as Error).message);
@@ -39,10 +39,10 @@ export function FormLogin() {
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
       <RedirecionarSeLogado />
       <div className="mb-8 space-y-2">
-        <p className="text-xs font-bold tracking-[0.25em] text-primary uppercase">Acesso ao box</p>
+        <p className="text-xs font-bold tracking-[0.25em] text-primary uppercase">Central da equipe</p>
         <h1 className="text-3xl font-black tracking-tight">Entrar no PitWall</h1>
         <p className="text-sm text-muted-foreground">
-          Use sua conta de engenheiro ou de administrador.
+          Entre para acompanhar a performance dos pilotos da sua construtora.
         </p>
       </div>
       <form onSubmit={aoEnviar} className="space-y-4">
